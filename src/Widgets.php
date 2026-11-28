@@ -422,16 +422,16 @@ class Widgets
             $size = 's';
         }
 
-        $p_url  = App::blog()->settings()->get('system')->get('public_url');
-        $p_url = is_string($p_url) ? $p_url : '';
-        $p_site = (string) preg_replace(
+        $public_url = App::blog()->settings()->get('system')->get('public_url');
+        $public_url = is_string($public_url) ? $public_url : '';
+        $p_site     = (string) preg_replace(
             '#^(.+?//.+?)/(.*)$#',
             '$1',
             App::blog()->url()
         );
         $p_root = App::blog()->publicPath();
 
-        $pattern = '(?:' . preg_quote($p_site, '/') . ')?' . preg_quote($p_url, '/');
+        $pattern = '(?:' . preg_quote($p_site, '/') . ')?' . preg_quote($public_url, '/');
         $pattern = sprintf('/<img.+?src="%s(.*?\.(?:jpg|gif|png))"[^>]+/msu', $pattern);
 
         $src = '';
@@ -441,7 +441,7 @@ class Widgets
         if (preg_match_all($pattern, $subject, $m) > 0) {
             foreach ($m[1] as $i => $img) {
                 if (($src = self::ContentFirstImageLookup($p_root, $img, $size)) != '') {
-                    $src = $p_url . (dirname($img) != '/' ? dirname($img) : '') . '/' . $src;
+                    $src = $public_url . (dirname($img) != '/' ? dirname($img) : '') . '/' . $src;
                     if (preg_match('/alt="([^"]+)"/', $m[0][$i], $malt)) {
                         $alt = $malt[1];
                     }
