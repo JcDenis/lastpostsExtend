@@ -1,3 +1,7 @@
+lastpostsExtend 2026.11.28
+===========================================================
+* [refactor] Rename a local variable named like a deprecated Dotclear global (false positive of compatibility checks)
+
 lastpostsExtend 2026.11.15
 ===========================================================
 * [fix] Widget excerpt, password protected entries, status filter and title position
